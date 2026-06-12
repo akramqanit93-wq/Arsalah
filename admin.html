@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - ارصلاح زوی د وچې میوې پلورنځی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Naskh Arabic', 'Inter', system-ui, sans-serif; background: #f5f0eb; color: #4a3520; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { font-size: 1.6rem; color: #3d2512; margin-bottom: 5px; }
+        .subtitle { color: #8b7355; margin-bottom: 25px; font-size: 0.95rem; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 25px; flex-wrap: wrap; }
+        .tab { padding: 10px 22px; border: none; background: #e8e0d6; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.3s; font-family: inherit; color: #4a3520; }
+        .tab:hover { background: #d4a853; color: #fff; }
+        .tab.active { background: #5c3a1e; color: #fff; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card { background: #fff; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(92,58,30,0.1); border: 1px solid #e8e0d6; }
+        .card h3 { font-size: 1.1rem; color: #3d2512; margin-bottom: 15px; border-bottom: 2px solid #d4a853; padding-bottom: 8px; display: inline-block; }
+        .card h4 { font-size: 0.95rem; color: #5c3a1e; margin: 15px 0 8px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        .form-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; color: #5c3a1e; margin-bottom: 4px; }
+        input, textarea { width: 100%; unicode-bidi: plaintext; unicode-bidi: plaintext; unicode-bidi: plaintext; unicode-bidi: plaintext; padding: 10px 12px; border: 2px solid #e8e0d6; border-radius: 8px; font-size: 0.9rem; font-family: inherit; transition: 0.3s; background: #fdf6ed; }
+        input:focus, textarea:focus { outline: none; border-color: #d4a853; box-shadow: 0 0 0 3px rgba(212,168,83,0.1); }
+        textarea { resize: vertical; min-height: 60px; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .btn { padding: 12px 28px; border: none; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: 0.3s; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-save { background: #d4a853; color: #3d2512; }
+        .btn-save:hover { background: #f0d68a; transform: translateY(-2px); }
+        .btn-reset { background: #e8e0d6; color: #4a3520; }
+        .btn-reset:hover { background: #d4a853; }
+        .btn-view { background: #5c3a1e; color: #fff; }
+        .btn-view:hover { background: #3d2512; }
+        .btn-export { background: #25D366; color: #fff; }
+        .btn-export:hover { background: #128C7E; }
+        .btn-upload { background: #5c3a1e; color: #fff; font-size: 0.85rem; padding: 8px 16px; cursor: pointer; }
+        .btn-upload:hover { background: #3d2512; }
+        .msg { padding: 12px 16px; border-radius: 8px; margin-top: 15px; display: none; font-size: 0.9rem; }
+        .msg.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .msg.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .msg.info { display: block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .img-preview { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid #e8e0d6; }
+        .product-card-admin { background: #fdf6ed; border-radius: 10px; padding: 18px; margin-bottom: 15px; border: 1px solid #e8e0d6; }
+        .inline-flex { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .stat-box { background: #fdf6ed; border-radius: 12px; padding: 25px; text-align: center; border: 2px solid #e8e0d6; }
+        .stat-number { font-size: 3rem; font-weight: 800; color: #5c3a1e; line-height: 1; }
+        .stat-label { font-size: 0.9rem; color: #8b7355; margin-top: 5px; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+        .help-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 15px; margin-bottom: 15px; font-size: 0.9rem; }
+        .help-box i { color: #d4a853; margin-right: 6px; }
+        .file-input-hidden { display: none; }
+        /* Login Screen */
+        #loginScreen { position: fixed; inset: 0; background: #3d2512; display: flex; align-items: center; justify-content: center; z-index: 9999; }
+        #loginBox { background: #fff; border-radius: 16px; padding: 40px; width: 360px; max-width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center; }
+        #loginBox h2 { color: #3d2512; font-size: 1.3rem; margin-bottom: 5px; }
+        #loginBox p { color: #8b7355; font-size: 0.9rem; margin-bottom: 20px; }
+        #loginBox .lock-icon { font-size: 3rem; color: #d4a853; margin-bottom: 15px; }
+        #loginBox input { text-align: center; font-size: 1.1rem; letter-spacing: 4px; padding: 14px; }
+        #loginBox .btn { width: 100%; justify-content: center; margin-top: 10px; }
+        #loginError { color: #dc2626; font-size: 0.85rem; margin-top: 10px; display: none; }
+        #adminPanel { display: none; }
+        @media (max-width: 768px) { .form-grid, .form-grid-3, .form-grid-4, .stat-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div id="loginBox">
+            <div class="lock-icon"><i class="fas fa-lock"></i></div>
+            <h2>Admin Panel</h2>
+            <p>Enter password to continue</p>
+            <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPass()">
+            <button class="btn btn-save" onclick="checkPass()"><i class="fas fa-unlock"></i> Unlock</button>
+            <div id="loginError">Wrong password. Try again.</div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel">
+        <div class="container">
+        <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+        <p class="subtitle">ارصلاح زوی د وچې میوې پلورنځی - Edit website content. Changes save to your browser (localStorage).</p>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="shop">Shop Info</button>
+            <button class="tab" data-tab="contact">Contact</button>
+            <button class="tab" data-tab="products">Products</button>
+            <button class="tab" data-tab="images">Images</button>
+            <button class="tab" data-tab="stats">Statistics</button>
+            <button class="tab" data-tab="ps">پښتو</button>
+            <button class="tab" data-tab="dr">دری</button>
+            <button class="tab" data-tab="en">English</button>
+        </div>
+
+        <div id="msg" class="msg"></div>
+
+        <!-- SHOP INFO -->
+        <div class="tab-content active" id="tab-shop">
+            <div class="card">
+                <h3>Main Headings</h3>
+                <div class="form-grid">
+                    <div><label>Shop Name (Pashto)</label><input id="sname-ps" data-lang="ps" data-key="shopName"></div>
+                    <div><label>Shop Name (Dari)</label><input id="sname-dr" data-lang="dr" data-key="shopName"></div>
+                    <div><label>Shop Name (English)</label><input id="sname-en" data-lang="en" data-key="shopName"></div>
+                    <div><label>Hero Title (Pashto)</label><input id="htitle-ps" data-lang="ps" data-key="heroTitle"></div>
+                    <div><label>Hero Title (Dari)</label><input id="htitle-dr" data-lang="dr" data-key="heroTitle"></div>
+                    <div><label>Hero Title (English)</label><input id="htitle-en" data-lang="en" data-key="heroTitle"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="tab-content" id="tab-contact">
+            <div class="card">
+                <h3>Contact Information</h3>
+                <div class="form-grid">
+                    <div><label>Phone Number</label><input id="c-phone" type="text"></div>
+                    <div><label>WhatsApp (for link, no 0)</label><input id="c-whatsapp" type="text" placeholder="e.g. 93764516549"></div>
+                    <div><label>WhatsApp (display)</label><input id="c-whatsapp-display" type="text" placeholder="e.g. 0764516549"></div>
+                    <div><label>WhatsApp Link (full)</label><input id="c-walink" type="text"></div>
+                    <div><label>Developer Name</label><input id="c-devname" type="text"></div>
+                    <div><label>Developer Phone</label><input id="c-devphone" type="text"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Address (3 Languages)</h3>
+                <div class="form-grid">
+                    <div><label>Address (Pashto)</label><textarea id="addr-ps" data-lang="ps" data-key="addressText"></textarea></div>
+                    <div><label>Address (Dari)</label><textarea id="addr-dr" data-lang="dr" data-key="addressText"></textarea></div>
+                    <div><label>Address (English)</label><textarea id="addr-en" data-lang="en" data-key="addressText"></textarea></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="tab-content" id="tab-products">
+            <div id="productsAdmin"></div>
+        </div>
+
+        <!-- IMAGES -->
+        <div class="tab-content" id="tab-images">
+            <div class="card">
+                <h3>How to Add Product Images</h3>
+                <div class="help-box">
+                    <i class="fas fa-info-circle"></i> 
+                    Images cannot be uploaded through this panel (no server). Follow these steps:
+                    <ol style="margin-top:8px;padding-left:20px">
+<li><strong>Copy</strong> your image files (e.g. <code>بادام.jpg</code>) into the project folder: <code>C:\Users\musa\Desktop\or\dryfruits\</code></li>
+                        <li>Go to the <strong>Products</strong> tab and type the filename (e.g. <code>بادام.jpg</code>) in the "Image path" field</li>
+                        <li>Click <strong>Save Changes</strong></li>
+                        <li>Refresh the website (<code>index.html</code>)</li>
+                    </ol>
+                </div>
+                <h3>Preview & Select Image</h3>
+                <p style="font-size:0.9rem;color:#8b7355;margin-bottom:12px">Select an image file from your computer to preview it and copy its suggested filename.</p>
+                <div>
+                    <input type="file" id="imageFileInput" accept="image/*" class="file-input-hidden" onchange="handleImageSelect(event)">
+                    <button class="btn btn-upload" onclick="document.getElementById('imageFileInput').click()"><i class="fas fa-folder-open"></i> Choose Image...</button>
+                    <span id="selectedFileName" style="margin-left:10px;font-size:0.9rem;color:#8b7355"></span>
+                </div>
+                <div id="imagePreviewArea" style="display:none;margin-top:15px">
+                    <img id="imagePreview" src="" alt="Preview" style="max-width:200px;max-height:200px;border-radius:10px;border:3px solid #d4a853">
+                </div>
+                <div style="margin-top:15px;background:#fdf6ed;border-radius:10px;padding:15px">
+                    <h4>Current Product Images</h4>
+                    <div class="form-grid-4" id="currentImagesGrid" style="margin-top:10px"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="tab-content" id="tab-stats">
+            <div class="card">
+                <h3>Website Visitors</h3>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="stat-local">0</div>
+                        <div class="stat-label">Your Visits (local)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="stat-global">0</div>
+                        <div class="stat-label">Total Visits (global)</div>
+                        <button onclick="loadStats()" style="margin-top:8px;background:transparent;border:1px solid #d4a853;border-radius:50px;padding:5px 14px;font-size:0.8rem;cursor:pointer;color:#5c3a1e;font-family:inherit"><i class="fas fa-sync-alt"></i> <span id="stat-refresh">Refresh</span></button>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="stat-pages">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                </div>
+                <p style="margin-top:15px;font-size:0.85rem;color:#8b7355">
+                    <i class="fas fa-globe"></i> Global count uses <strong>CountAPI</strong> (free). 
+                    Your local count is stored in this browser only.
+                </p>
+            </div>
+        </div>
+
+        <!-- LANG TABS -->
+        <div class="tab-content" id="tab-ps"><div class="card" id="lang-editor-ps"></div></div>
+        <div class="tab-content" id="tab-dr"><div class="card" id="lang-editor-dr"></div></div>
+        <div class="tab-content" id="tab-en"><div class="card" id="lang-editor-en"></div></div>
+
+        <div class="actions">
+            <button class="btn btn-save" onclick="saveAll()"><i class="fas fa-save"></i> Save Changes</button>
+            <button class="btn btn-export" onclick="exportData()"><i class="fas fa-download"></i> Export data.json</button>
+            <button class="btn btn-reset" onclick="resetData()"><i class="fas fa-undo"></i> Reset to Default</button>
+            <button class="btn btn-view" onclick="window.open('index.html','_blank')"><i class="fas fa-eye"></i> View Website</button>
+            <button class="btn btn-view" onclick="alert(JSON.stringify(JSON.parse(localStorage.getItem('dryfruits_data')||'{}'),null,2))" style="background:#8b7355"><i class="fas fa-code"></i> Inspect Data</button>
+        </div>
+        </div>  <!-- /container /adminPanel -->
+    </div>
+
+    <script>
+        const DATA_KEY = 'dryfruits_data_utf8_v2';
+        let data = null;
+
+        const LANG_KEYS = [
+            'shopName','heroBadge','heroTitle','heroSubtitle','heroDesc','heroBtn1','heroBtn2',
+            'scrollDown','productsBadge','productsTitle','productsDesc','aboutBadge','aboutTitle',
+            'aboutText1','aboutText2','aboutF1','aboutF2','aboutF3','aboutF4','expYears',
+            'contactBadge','contactTitle','contactDesc','phoneLabel','whatsappLabel','addressLabel',
+            'addressText','socialLabel','whatsappChat','formTitle','formNamePlace','formPhonePlace',
+            'formMsgPlace','formSend','footerTagline','quickLinks','contactInfo','rights','orderNow',
+            'natural','formSuccess','formError','navHome','navProducts','navAbout','navContact'
+        ];
+
+const ADMIN_PASS = 'admin123';
+
+        function checkPass() {
+            const input = document.getElementById('loginPass');
+            const error = document.getElementById('loginError');
+            if (input.value === ADMIN_PASS) {
+                sessionStorage.setItem('admin_auth', 'true');
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+            } else {
+                error.style.display = 'block';
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        // Auto-login if already authenticated in this session
+        if (sessionStorage.getItem('admin_auth') === 'true') {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+
+        const REQUIRED_KEYS = [
+            'shopName','navHome','navProducts','navAbout','navContact',
+            'heroBadge','heroTitle','heroSubtitle','heroDesc','heroBtn1','heroBtn2',
+            'scrollDown','productsBadge','productsTitle','productsDesc',
+            'aboutBadge','aboutTitle','aboutText1','aboutText2',
+            'aboutF1','aboutF2','aboutF3','aboutF4','expYears',
+            'contactBadge','contactTitle','contactDesc',
+            'phoneLabel','whatsappLabel','addressLabel','addressText',
+            'socialLabel','whatsappChat',
+            'formTitle','formNamePlace','formPhonePlace','formMsgPlace','formSend',
+            'footerTagline','quickLinks','contactInfo','rights',
+            'orderNow','natural','formSuccess','formError'
+        ];
+
+        function ensureTranslations(obj) {
+            if (!obj.translations) obj.translations = {};
+            ['ps', 'dr', 'en'].forEach(lang => {
+                if (!obj.translations[lang]) obj.translations[lang] = {};
+                REQUIRED_KEYS.forEach(key => {
+                    if (!(key in obj.translations[lang])) {
+                        obj.translations[lang][key] = '';
+                    }
+                });
+            });
+        }
+
+        var DEFAULT_DATA = {
+        "contact": { "phone": "0777807942", "whatsapp": "93764516549", "whatsappDisplay": "0764516549", "whatsappLink": "https://wa.me/93764516549", "developer": { "name": "Ikramullah Qanit", "phone": "0765883016" } },
+        "translations": {
+            "ps": {
+                "shopName": "ارصلاح زوی د وچې میوې پلورنځی",
+                "navHome": "کور", "navProducts": "محصولات", "navAbout": "زموږ په اړه", "navContact": "اړیکه",
+                "heroBadge": "۱۰۰٪ طبیعي محصولات",
+                "heroTitle": "ارصلاح زوی د وچې میوې پلورنځی",
+                "heroSubtitle": "ښه راغلاست زموږ د وچې میوې پلورنځي ته",
+                "heroDesc": "موږ د لوړ کیفیت، تازه او طبیعي وچې میوې وړاندې کوو. له موږ سره د صحت او خوند تجربه وکړئ.",
+                "heroBtn1": "محصولات وګورئ", "heroBtn2": "موږ سره اړیکه",
+                "scrollDown": "لاندې لاړ شئ",
+                "productsBadge": "زموږ محصولات",
+                "productsTitle": "زموږ غوره وچې میوې",
+                "productsDesc": "لوړ کیفیت، تازه او طبیعي محصولات - له مستقیم پلورنځي څخه",
+                "aboutBadge": "زموږ په اړه",
+                "aboutTitle": "ولې موږ غوره یوو؟",
+                "aboutText1": "موږ د لوړ کیفیت وچې میوې عرضه کوو. زموږ محصولات له غوره باغونو څخه راټولیږي او په حفظ الصحه شرایطو کې بسته بندي کیږي.",
+                "aboutText2": "موږ هڅه کوو چې خپلو پیرودونکو ته تازه، طبیعي او خوندور محصولات وړاندې کړو. باور او رضایت د پیرودونکو زموږ لومړیتوب دی.",
+                "aboutF1": "تازه محصولات", "aboutF2": "باوري پلورنځی", "aboutF3": "غوره قیمت", "aboutF4": "طبیعي او صحت مند",
+                "expYears": "کلونه تجربه",
+                "contactBadge": "اړیکه",
+                "contactTitle": "موږ سره اړیکه ونیسئ",
+                "contactDesc": "تاسو کولی شئ د لاندې لارو له لارې موږ سره اړیکه ونیسئ",
+                "phoneLabel": "ټیلیفون", "whatsappLabel": "WhatsApp", "addressLabel": "پته",
+                "addressText": "مندوی مارکیت، تجارتی فیصل شریف، مقابل مارکیت خان ګل",
+                "socialLabel": "ټولنیزې رسنۍ",
+                "whatsappChat": "په WhatsApp موږ سره خبرې وکړئ",
+                "formTitle": "موږ ته پیغام راولېږئ",
+                "formNamePlace": "ستاسو نوم",
+                "formPhonePlace": "ستاسو د ټیلیفون شمېره",
+                "formMsgPlace": "ستاسو پیغام",
+                "formSend": "پیغام راولېږئ",
+                "footerTagline": "لوړ کیفیت، تازه او طبیعي وچې میوې",
+                "quickLinks": "چټکې لینکونه",
+                "contactInfo": "اړیکه",
+                "rights": "ټول حقونه خوندي دي",
+                "orderNow": "اوس یې واخلئ",
+                "natural": "طبیعي",
+                "formSuccess": "ستاسو پیغام په بریالیتوب سره واستول شو!",
+                "formError": "مهرباني وکړئ ټول اړین معلومات ډک کړئ."
+            },
+            "dr": {
+                "shopName": "فروشگاه میوه خشک پسر ارصلاح",
+                "navHome": "خانه", "navProducts": "محصولات", "navAbout": "درباره ما", "navContact": "تماس",
+                "heroBadge": "محصولات ۱۰۰٪ طبیعی",
+                "heroTitle": "فروشگاه میوه خشک پسر ارصلاح",
+                "heroSubtitle": "به فروشگاه میوه خشک ما خوش آمدید",
+                "heroDesc": "ما میوه خشک با کیفیت عالی، تازه و طبیعی ارائه می‌دهیم. تجربه سلامتی و طعم را با ما تجربه کنید.",
+                "heroBtn1": "مشاهده محصولات", "heroBtn2": "تماس با ما",
+                "scrollDown": "به پایین بروید",
+                "productsBadge": "محصولات ما",
+                "productsTitle": "میوه خشک برتر ما",
+                "productsDesc": "محصولات با کیفیت بالا، تازه و طبیعی - مستقیماً از فروشگاه",
+                "aboutBadge": "درباره ما",
+                "aboutTitle": "چرا ما بهترین هستیم؟",
+                "aboutText1": "ما میوه خشک با کیفیت عالی ارائه می‌دهیم. محصولات ما از بهترین باغ‌ها جمع‌آوری شده و در شرایط بهداشتی بسته‌بندی می‌شوند.",
+                "aboutText2": "ما سعی می‌کنیم به مشتریان خود محصولات تازه، طبیعی و خوشمزه ارائه دهیم. اعتماد و رضایت مشتریان اولویت ما است.",
+                "aboutF1": "محصولات تازه", "aboutF2": "فروشگاه معتبر", "aboutF3": "بهترین قیمت", "aboutF4": "طبیعی و سالم",
+                "expYears": "سال تجربه",
+                "contactBadge": "تماس",
+                "contactTitle": "با ما تماس بگیرید",
+                "contactDesc": "شما می‌توانید از طریق راه‌های زیر با ما تماس بگیرید",
+                "phoneLabel": "تلفن", "whatsappLabel": "واتساپ", "addressLabel": "آدرس",
+                "addressText": "مندوی مارکیت، تجارتی فیصل شریف، مقابل مارکیت خان ګل",
+                "socialLabel": "شبکه‌های اجتماعی",
+                "whatsappChat": "در واتساپ با ما صحبت کنید",
+                "formTitle": "برای ما پیام بفرستید",
+                "formNamePlace": "نام شما",
+                "formPhonePlace": "شماره تلفن شما",
+                "formMsgPlace": "پیام شما",
+                "formSend": "ارسال پیام",
+                "footerTagline": "میوه خشک با کیفیت عالی، تازه و طبیعی",
+                "quickLinks": "لینک‌های سریع",
+                "contactInfo": "اطلاعات تماس",
+                "rights": "تمام حقوق محفوظ است",
+                "orderNow": "سفارش دهید",
+                "natural": "طبیعی",
+                "formSuccess": "پیام شما با موفقیت ارسال شد!",
+                "formError": "لطفاً تمام اطلاعات لازم را پر کنید."
+            },
+            "en": {
+                "shopName": "Arsalah's Son Dry Fruits Shop",
+                "navHome": "Home", "navProducts": "Products", "navAbout": "About", "navContact": "Contact",
+                "heroBadge": "100% Natural Products", "heroTitle": "Arsalah's Son Dry Fruits Shop", "heroSubtitle": "Welcome to our Dry Fruits Shop",
+                "heroDesc": "We offer high quality, fresh and natural dry fruits. Experience health and taste with us.",
+                "heroBtn1": "View Products", "heroBtn2": "Contact Us", "scrollDown": "Scroll Down",
+                "productsBadge": "Our Products", "productsTitle": "Our Premium Dry Fruits",
+                "productsDesc": "High quality, fresh and natural products - directly from our shop",
+                "aboutBadge": "About Us", "aboutTitle": "Why Choose Us?",
+                "aboutText1": "We provide high quality dry fruits. Our products are collected from the best gardens and packaged in hygienic conditions.",
+                "aboutText2": "We strive to offer our customers fresh, natural and delicious products. Trust and customer satisfaction are our priorities.",
+                "aboutF1": "Fresh Products", "aboutF2": "Trusted Shop", "aboutF3": "Best Price", "aboutF4": "Natural & Healthy",
+                "expYears": "Years Experience", "contactBadge": "Contact", "contactTitle": "Get In Touch",
+                "contactDesc": "You can contact us through the following ways",
+                "phoneLabel": "Phone", "whatsappLabel": "WhatsApp", "addressLabel": "Address",
+                "addressText": "Mandawi Market, Tijarati Faisal Sharif, Opposite Khan Gul",
+                "socialLabel": "Social Media", "whatsappChat": "Chat with us on WhatsApp",
+                "formTitle": "Send us a Message", "formNamePlace": "Your Name", "formPhonePlace": "Your Phone Number",
+                "formMsgPlace": "Your Message", "formSend": "Send Message",
+                "footerTagline": "High quality, fresh and natural dry fruits", "quickLinks": "Quick Links", "contactInfo": "Contact Info",
+                "rights": "All Rights Reserved", "orderNow": "Order Now", "natural": "Natural",
+                "formSuccess": "Your message has been sent successfully!", "formError": "Please fill in all required fields."
+            }
+        },
+        "products": [
+            { "id": 1, "img": "بادام.jpg", "price": "500 AFN", "names": { "ps": "بادام", "dr": "بادام", "en": "Almonds" }, "descs": { "ps": "تازه او خوندور بادام، د صحت لپاره ډېر ګټور", "dr": "بادام تازه و خوشمزه، بسیار مفید برای سلامتی", "en": "Fresh and delicious almonds, very beneficial for health" } },
+            { "id": 2, "img": "انجیر.jpg", "price": "600 AFN", "names": { "ps": "انجیر", "dr": "انجیر", "en": "Figs" }, "descs": { "ps": "طبیعي انجیر، ډېر خوندور او مغذي", "dr": "انجیر طبیعی، بسیار خوشمزه و مغذی", "en": "Natural figs, very tasty and nutritious" } },
+            { "id": 3, "img": "چهارمغز.jpg", "price": "700 AFN", "names": { "ps": "چهارمغز", "dr": "چهارمغز", "en": "Walnuts" }, "descs": { "ps": "لوړ کیفیت چهارمغز، د دماغ او زړه د صحت لپاره ګټور", "dr": "چهارمغز با کیفیت بالا، مفید برای سلامت مغز و قلب", "en": "High quality walnuts, beneficial for brain and heart health" } },
+            { "id": 4, "img": "ممیز۱.jpg", "price": "400 AFN", "names": { "ps": "ممیز", "dr": "کشمش", "en": "Raisins" }, "descs": { "ps": "خوږ او تازه ممیز، د انرژۍ ښه سرچینه", "dr": "کشمش شیرین و تازه، منبع خوب انرژی", "en": "Sweet and fresh raisins, great source of energy" } }
+        ]
+        };
+
+        function load() {
+            const saved = localStorage.getItem(DATA_KEY);
+            if (saved) {
+                data = JSON.parse(saved);
+                ensureTranslations(data);
+            } else {
+                localStorage.setItem(DATA_KEY, JSON.stringify(DEFAULT_DATA));
+                data = DEFAULT_DATA;
+            }
+            populate();
+        }
+
+        function populate() {
+            if (!data) return;
+
+            document.getElementById('c-phone').value = data.contact.phone || '';
+            document.getElementById('c-whatsapp').value = data.contact.whatsapp || '';
+            document.getElementById('c-whatsapp-display').value = data.contact.whatsappDisplay || '';
+            document.getElementById('c-walink').value = data.contact.whatsappLink || '';
+            document.getElementById('c-devname').value = data.contact.developer?.name || '';
+            document.getElementById('c-devphone').value = data.contact.developer?.phone || '';
+
+            document.querySelectorAll('[data-lang][data-key]').forEach(el => {
+                const lang = el.dataset.lang;
+                const key = el.dataset.key;
+                if (data.translations[lang] && data.translations[lang][key] !== undefined) {
+                    el.value = data.translations[lang][key];
+                }
+            });
+
+            renderProductEditor();
+            renderCurrentImages();
+            loadStats();
+            ['ps', 'dr', 'en'].forEach(lang => renderLangEditor(lang));
+        }
+
+        function renderProductEditor() {
+            const cont = document.getElementById('productsAdmin');
+            cont.innerHTML = '';
+            data.products.forEach((p, i) => {
+                const div = document.createElement('div');
+                div.className = 'product-card-admin';
+                div.innerHTML = `
+                    <div class="inline-flex" style="margin-bottom:10px">
+                        <img src="${p.img}" class="img-preview" onerror="this.style.display='none'">
+                        <strong>Product ${i+1}</strong>
+                    </div>
+                    <div class="form-grid-4" style="margin-bottom:8px">
+                        <div><label>Image path</label><input class="prod-img" value="${p.img}"></div>
+                        <div><label>Price</label><input class="prod-price" value="${p.price || ''}"></div>
+                        <div><label>Name (پښتو)</label><input class="prod-name-ps" value="${p.names.ps}"></div>
+                        <div><label>Name (دری)</label><input class="prod-name-dr" value="${p.names.dr}"></div>
+                        <div><label>Name (English)</label><input class="prod-name-en" value="${p.names.en}"></div>
+                    </div>
+                    <div class="form-grid-3">
+<div><label>Desc (پښتو)</label><textarea class="prod-desc-ps">${p.descs.ps}</textarea></div>
+                        <div><label>Desc (دری)</label><textarea class="prod-desc-dr">${p.descs.dr}</textarea></div>
+                        <div><label>Desc (English)</label><textarea class="prod-desc-en">${p.descs.en}</textarea></div>
+                    </div>
+                `;
+                cont.appendChild(div);
+            });
+        }
+
+        function renderCurrentImages() {
+            const grid = document.getElementById('currentImagesGrid');
+            grid.innerHTML = '';
+            data.products.forEach((p, i) => {
+                const d = document.createElement('div');
+                d.style.textAlign = 'center';
+                d.innerHTML = `
+                    <img src="${p.img}" onerror="this.src='';this.alt='Not found'" style="width:100%;height:100px;object-fit:cover;border-radius:8px;border:1px solid #e8e0d6;background:#f5f0eb">
+                    <div style="font-size:0.8rem;margin-top:4px;color:#8b7355">${p.img}</div>
+                `;
+                grid.appendChild(d);
+            });
+        }
+
+        function renderLangEditor(lang) {
+            const cont = document.getElementById('lang-editor-' + lang);
+            const t = data.translations[lang] || {};
+            let html = '<h3>' + lang.toUpperCase() + ' Translations</h3><div class="form-grid">';
+            LANG_KEYS.forEach(key => {
+                html += `<div><label>${key}</label><textarea class="lang-edit" data-lang="${lang}" data-key="${key}">${t[key] || ''}</textarea></div>`;
+            });
+            html += '</div>';
+            cont.innerHTML = html;
+        }
+
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            document.getElementById('selectedFileName').textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const area = document.getElementById('imagePreviewArea');
+                area.style.display = 'block';
+                document.getElementById('imagePreview').src = e.target.result;
+                showMsg('Image selected: <strong>' + file.name + '</strong>. Copy this filename to the Products > Image path field.', 'info');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadStats() {
+            const localVisits = parseInt(localStorage.getItem('dryfruits_visits') || '0', 10);
+            document.getElementById('stat-local').textContent = localVisits;
+            const globalVisits = localStorage.getItem('dryfruits_global_visits');
+            document.getElementById('stat-global').textContent = globalVisits || 'Loading...';
+            document.getElementById('stat-pages').textContent = new Date().toLocaleDateString();
+            document.getElementById('stat-refresh').textContent = 'Refreshing...';
+            fetch('https://api.countapi.xyz/get/arsalah-dry-fruits/visits')
+                .then(r => r.json())
+                .then(d => {
+                    if (d.value) {
+                        document.getElementById('stat-global').textContent = d.value;
+                        localStorage.setItem('dryfruits_global_visits', d.value);
+                    }
+                    document.getElementById('stat-refresh').textContent = 'Click to refresh';
+                })
+                .catch(() => {
+                    document.getElementById('stat-global').textContent = globalVisits || 'API unavailable';
+                    document.getElementById('stat-refresh').textContent = 'Offline';
+                });
+        }
+
+        function collectAll() {
+            if (!data) { showMsg('No data loaded. Try resetting.', 'error'); return false; }
+
+            try {
+                data.contact.phone = document.getElementById('c-phone').value || '';
+                data.contact.whatsapp = document.getElementById('c-whatsapp').value || '';
+                data.contact.whatsappDisplay = document.getElementById('c-whatsapp-display').value || '';
+                data.contact.whatsappLink = document.getElementById('c-walink').value || '';
+                if (!data.contact.developer) data.contact.developer = {};
+                data.contact.developer.name = document.getElementById('c-devname').value || '';
+                data.contact.developer.phone = document.getElementById('c-devphone').value || '';
+
+                // Process Language tab textareas FIRST (all keys)
+                document.querySelectorAll('.lang-edit').forEach(el => {
+                    const lang = el.dataset.lang;
+                    const key = el.dataset.key;
+                    if (data.translations[lang]) data.translations[lang][key] = el.value || '';
+                });
+                // THEN process Shop Info inputs (shopName, heroTitle) — overrides lang tabs
+                document.querySelectorAll('[data-lang][data-key]:not(.lang-edit)').forEach(el => {
+                    const lang = el.dataset.lang;
+                    const key = el.dataset.key;
+                    if (data.translations[lang]) data.translations[lang][key] = el.value || '';
+                });
+
+                document.querySelectorAll('.product-card-admin').forEach((card, i) => {
+                    if (data.products[i]) {
+                        const imgEl = card.querySelector('.prod-img');
+                        const priceEl = card.querySelector('.prod-price');
+                        const psName = card.querySelector('.prod-name-ps');
+                        const drName = card.querySelector('.prod-name-dr');
+                        const enName = card.querySelector('.prod-name-en');
+                        const psDesc = card.querySelector('.prod-desc-ps');
+                        const drDesc = card.querySelector('.prod-desc-dr');
+                        const enDesc = card.querySelector('.prod-desc-en');
+                        if (imgEl) data.products[i].img = imgEl.value || '';
+                        if (priceEl) data.products[i].price = priceEl.value || '';
+                        if (psName) data.products[i].names.ps = psName.value || '';
+                        if (drName) data.products[i].names.dr = drName.value || '';
+                        if (enName) data.products[i].names.en = enName.value || '';
+                        if (psDesc) data.products[i].descs.ps = psDesc.value || '';
+                        if (drDesc) data.products[i].descs.dr = drDesc.value || '';
+                        if (enDesc) data.products[i].descs.en = enDesc.value || '';
+                    }
+                });
+                return true;
+            } catch (e) {
+                showMsg('Error saving: ' + e.message, 'error');
+                console.error(e);
+                return false;
+            }
+        }
+
+        function saveAll() {
+            if (collectAll()) {
+                ensureTranslations(data);
+                localStorage.setItem(DATA_KEY, JSON.stringify(data));
+                renderCurrentImages();
+                showMsg('Changes saved successfully! <a href="index.html" target="_blank" style="color:#5c3a1e;font-weight:700;">Click here to open Website</a>', 'success');
+                // Auto-open website in new tab
+                var w = window.open('index.html', '_blank');
+                if (!w) alert('Popup blocked! Click the link above to open the website.');
+            }
+        }
+
+        function resetData() {
+            if (!confirm('Reset all data to defaults?')) return;
+            localStorage.removeItem(DATA_KEY);
+            data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            localStorage.setItem(DATA_KEY, JSON.stringify(data));
+            populate();
+            showMsg('Data was restored to default.', 'success');
+        }
+
+        function exportData() {
+            collectAll();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showMsg(text, type) {
+            const el = document.getElementById('msg');
+            el.innerHTML = text;
+            el.className = 'msg ' + type;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 6000);
+        }
+
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        load();
+    </script>
+</body>
+</html>
+
+
+

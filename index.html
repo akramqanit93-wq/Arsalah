@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ارصلاح زوی د وچې میوې پلورنځی - لوړ کیفیت وچې میوې">
+    <title>ارصلاح زوی د وچې میوې پلورنځی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Entry Overlay -->
+    <div id="entryOverlay" style="position:fixed;inset:0;background:linear-gradient(135deg,#3d2512,#5c3a1e);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:'Noto Naskh Arabic','Inter',sans-serif;">
+        <div style="background:#fff;border-radius:20px;padding:45px 40px;max-width:400px;width:90%;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,0.5);">
+            <i class="fas fa-seedling" style="font-size:3rem;color:#d4a853;margin-bottom:10px;"></i>
+            <h2 style="color:#3d2512;font-size:1.4rem;margin-bottom:4px;">ارصلاح زوی د وچې میوې پلورنځی</h2>
+            <p style="color:#8b7355;font-size:0.9rem;margin-bottom:20px;">Arsalah's Son Dry Fruits Shop</p>
+            <button onclick="enterAsVisitor()" style="width:100%;padding:14px;background:#d4a853;color:#3d2512;border:none;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px;transition:0.3s;" onmouseover="this.style.background='#f0d68a'" onmouseout="this.style.background='#d4a853'">
+                <i class="fas fa-eye"></i> د لیدونکي په توګه داخل شئ
+            </button>
+            <div style="position:relative;margin:15px 0;"><span style="background:#e8e0d6;display:block;height:1px;"></span><span style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;color:#8b7355;font-size:0.85rem;">یا</span></div>
+            <div>
+                <button onclick="showAdminPass()" id="adminEntryBtn" style="width:100%;padding:14px;background:transparent;color:#5c3a1e;border:2px solid #5c3a1e;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:0.3s;" onmouseover="this.style.background='#5c3a1e';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#5c3a1e'">
+                    <i class="fas fa-lock"></i> اډمین پینل
+                </button>
+                <div id="adminPassArea" style="display:none;margin-top:12px;">
+                    <input type="password" id="adminPassInput" placeholder="پاسورډ داخل کړئ" autocomplete="current-password" style="width:100%;padding:12px 16px;border:2px solid #e8e0d6;border-radius:50px;font-size:0.95rem;text-align:center;font-family:inherit;background:#fdf6ed;outline:none;box-sizing:border-box;" onkeydown="if(event.key==='Enter')checkAdminPass()">
+                    <button onclick="checkAdminPass()" style="width:100%;padding:12px;background:#5c3a1e;color:#fff;border:none;border-radius:50px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;transition:0.3s;" onmouseover="this.style.background='#3d2512'" onmouseout="this.style.background='#5c3a1e'">
+                        <i class="fas fa-unlock"></i> داخل شه
+                    </button>
+                    <p id="adminPassError" style="color:#dc2626;font-size:0.85rem;margin-top:8px;display:none;">پاسورډ غلط دی</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterAsVisitor() {
+            sessionStorage.setItem('dryfruits_role', 'visitor');
+            document.getElementById('entryOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        function showAdminPass() {
+            document.getElementById('adminEntryBtn').style.display = 'none';
+            document.getElementById('adminPassArea').style.display = 'block';
+            document.getElementById('adminPassInput').focus();
+        }
+        function checkAdminPass() {
+            if (document.getElementById('adminPassInput').value === 'admin123') {
+                sessionStorage.setItem('dryfruits_role', 'admin');
+                document.getElementById('entryOverlay').style.display = 'none';
+                document.body.style.overflow = 'auto';
+                document.querySelector('.nav-admin-link').style.display = 'inline';
+            } else {
+                document.getElementById('adminPassError').style.display = 'block';
+                document.getElementById('adminPassInput').value = '';
+                document.getElementById('adminPassInput').focus();
+            }
+        }
+        document.body.style.overflow = 'hidden';
+
+        // On page load, if already admin show the admin nav link
+        if (sessionStorage.getItem('dryfruits_role') === 'admin') {
+            document.getElementById('entryOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.querySelector('.nav-admin-link').style.display = 'inline';
+        }
+    </script>
+
+    <!-- WhatsApp Floating Button -->
+    <a data-contact="wa-link" href="https://wa.me/93764516549" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="ارصلاح.png" alt="Logo" class="nav-logo-img" onerror="this.style.display='none'">
+                <span data-i18n="shopName">ارصلاح زوی د وچې میوې پلورنځی</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" data-i18n="navHome">کور</a></li>
+                <li><a href="#products" class="nav-link" data-i18n="navProducts">محصولات</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="navAbout">زموږ په اړه</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="navContact">اړیکه</a></li>
+                <li><a href="admin.html" class="nav-link nav-admin-link" style="color:#d4a853;display:none;"><i class="fas fa-cog"></i> اډمین</a></li>
+            </ul>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="ps">پښتو</button>
+                <button class="lang-btn" data-lang="dr">دری</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-floating-images">
+            <img src="بادام.jpg" alt="" class="hero-float-img img-1">
+            <img src="انجیر.jpg" alt="" class="hero-float-img img-2">
+            <img src="چهارمغز.jpg" alt="" class="hero-float-img img-3">
+            <img src="ممیز۱.jpg" alt="" class="hero-float-img img-4">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-leaf"></i> <span data-i18n="heroBadge">100% طبیعي محصولات</span>
+            </div>
+            <h1 class="hero-title" data-i18n="heroTitle">ارصلاح زوی د وچې میوې پلورنځی</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">ښه راغلاست زموږ وچې میوې پلورنځي ته</p>
+            <p class="hero-desc" data-i18n="heroDesc">موږ د لوړ کیفیت، تازه او طبیعي وچې میوې وړاندې کوو. له موږ سره د صحت او خوند تجربه وکړئ.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> <span data-i18n="heroBtn1">محصولات وګورئ</span></a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-phone-alt"></i> <span data-i18n="heroBtn2">موږ سره اړیکه</span></a>
+                <a href="https://wa.me/93764516549" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span data-i18n="scrollDown">لاندې لاړ شئ</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="productsBadge">زموږ محصولات</span>
+                <h2 data-i18n="productsTitle">زموږ غوره وچې میوې</h2>
+                <p data-i18n="productsDesc">لوړ کیفیت، تازه او طبیعي محصولات - له مستقیم پلورنځي څخه</p>
+                <div class="divider"></div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="aboutBadge">زموږ په اړه</span>
+                <h2 data-i18n="aboutTitle">ولې موږ غوره یوو؟</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="بادام.jpg" alt="Dry Fruits">
+                    <div class="about-experience">
+                        <span class="exp-number">۵+</span>
+                        <span data-i18n="expYears">کلونه تجربه</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p data-i18n="aboutText1">موږ د لوړ کیفیت وچې میوې عرضه کوو. زموږ محصولات له غوره باغونو څخه راټولیږي او په حفظ الصحه شرایطو کې بسته بندي کیږي.</p>
+                    <p data-i18n="aboutText2">موږ هڅه کوو چې خپلو پیرودونکو ته تازه، طبیعي او خوندور محصولات وړاندې کړو. باور او رضایت د پیرودونکو زموږ لومړیتوب دی.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="aboutF1">تازه محصولات</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="aboutF2">باوري پلورنځی</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="aboutF3">غوره قیمت</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span data-i18n="aboutF4">طبیعي او صحت مند</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="contactBadge">اړیکه</span>
+                <h2 data-i18n="contactTitle">موږ سره اړیکه ونیسئ</h2>
+                <p data-i18n="contactDesc">تاسو کولی شئ د لاندې لارو له لارې موږ سره اړیکه ونیسئ</p>
+                <div class="divider"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <h4 data-i18n="phoneLabel">ټیلیفون</h4>
+                        <a data-contact="phone" href="tel:">0777807942</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h4 data-i18n="whatsappLabel">WhatsApp</h4>
+                        <a data-contact="whatsapp" href="https://wa.me/" target="_blank">0764516549</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h4 data-i18n="addressLabel">پته</h4>
+                        <p data-contact="address" data-i18n="addressText">مندوی مارکیت، تجارتی فیصل شریف، مقابل مارکیت خان ګل</p>
+                    </div>
+                    <div class="contact-card contact-card-social">
+                        <div class="contact-icon"><i class="fas fa-share-alt"></i></div>
+                        <h4 data-i18n="socialLabel">ټولنیزې رسنۍ</h4>
+                        <div class="contact-social">
+                            <a data-contact="wa-link" href="https://wa.me/93764516549" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a data-contact="tel-icon" href="tel:+93777807942" aria-label="Phone"><i class="fas fa-phone-alt"></i></a>
+                            <a href="https://facebook.com/NasratAbdali" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <a data-contact="wa-link" href="https://wa.me/93764516549" target="_blank" class="btn btn-whatsapp btn-full">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="whatsappChat">په WhatsApp موږ سره خبرې وکړئ</span>
+                    </a>
+                    <div class="contact-card developer-contact">
+                        <div class="contact-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Developer Contact</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">Designed & Developed by Ikramullah Qanit</p>
+                        <a href="tel:0765883016" style="font-weight: 600;">0765883016</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <h3 data-i18n="formTitle">موږ ته پیغام راولېږئ</h3>
+                    <div class="form-group">
+                        <input type="text" id="formName" name="name" placeholder="ستاسو نوم" required autocomplete="name" data-i18n-placeholder="formNamePlace">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="formPhone" name="phone" placeholder="ستاسو د ټیلیفون شمېره" required autocomplete="tel" data-i18n-placeholder="formPhonePlace">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="formMessage" name="message" rows="5" placeholder="ستاسو پیغام" required autocomplete="off" data-i18n-placeholder="formMsgPlace"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> <span data-i18n="formSend">پیغام راولېږئ</span>
+                    </button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="ارصلاح.png" alt="Logo" class="footer-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+                    <i class="fas fa-seedling" style="display:none"></i>
+                    <h3 data-i18n="shopName">ارصلاح زوی د وچې میوې پلورنځی</h3>
+                    <p data-i18n="footerTagline">لوړ کیفیت، تازه او طبیعي وچې میوې</p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="quickLinks">چټکې لینکونه</h4>
+                    <a href="#home" data-i18n="navHome">کور</a>
+                    <a href="#products" data-i18n="navProducts">محصولات</a>
+                    <a href="#about" data-i18n="navAbout">زموږ په اړه</a>
+                    <a href="#contact" data-i18n="navContact">اړیکه</a>
+                </div>
+                <div class="footer-contact">
+                    <h4 data-i18n="contactInfo">اړیکه</h4>
+                    <p><i class="fas fa-phone-alt"></i> <span data-contact="phone">0777807942</span></p>
+                    <p><i class="fab fa-whatsapp"></i> <span data-contact="whatsapp">0764516549</span></p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-contact="address" data-i18n="addressText">مندوی مارکیت، تجارتی فیصل شریف، مقابل مارکیت خان ګل</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span data-i18n="shopName">ارصلاح زوی د وچې میوې پلورنځی</span>. <span data-i18n="rights">ټول حقونه خوندي دي</span></p>
+                <p class="footer-credit">Develop & Design by <strong>Ikramullah Qanit</strong> <i class="fas fa-code"></i> | <i class="fas fa-phone-alt"></i> 0765883016</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
